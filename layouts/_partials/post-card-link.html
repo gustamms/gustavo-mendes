@@ -1,0 +1,2 @@
+{{- $foreign := ne .Language.Lang site.Language.Lang -}}
+<a href="{{ .RelPermalink }}"{{ if $foreign }} lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}"{{ end }}>{{ .Title }}</a>

@@ -293,6 +293,16 @@ check("sfx." not in re.sub(r'data-sfx-src=\S+',"",home) and 'rel=modulepreload' 
 check(re.search(r'<script[^>]*type=module[^>]*src=',home) is not None and 'rel=modulepreload' not in home,"JS = 1 <script type=module> (deferido por padrão)","JS não é module")
 check("fonts/pixelify" in home and "press-start" not in home,"preload só de Pixelify Sans","preload de fonte inesperado")
 
+# Tag de layout escapada e exibida como texto (ex.: &lt;h2 class=...&gt;). Ocorre quando o nome do
+# elemento vem de variável no template. Ignora <pre>/<code> (posts podem citar HTML legitimamente)
+# e só olha nomes de tag usados em layouts.
+bad_esc=[]
+for r,s in real.items():
+    t=re.sub(r'<pre\b.*?</pre>|<code\b.*?</code>',"",s,flags=re.S)
+    f=re.findall(r'&lt;/?(?:h[1-6]|a|p|div|span|li|ul|article|section|time)[\s>&]',t)
+    if f: bad_esc.append(f"{r}: {f[0]}")
+check(not bad_esc,"nenhuma tag HTML escapada visível como texto","tag escapada visível: "+"; ".join(bad_esc[:10]))
+
 # 13. feeds e sitemap
 sm=rd("pt/sitemap.xml")+rd("en/sitemap.xml")
 check("404" not in sm and "kafka-como" not in sm and base+"about/" not in sm and base+"pt/" not in sm and base+"tags/" not in sm,"sitemap sem 404/alias/draft","sitemap contém 404/alias/draft")

@@ -3,7 +3,9 @@
 {{- with $p -}}
 {{- $foreign := ne .Language.Lang site.Language.Lang -}}
 <article class="post-card">
-  <{{ $h }} class="post-card__title"><a href="{{ .RelPermalink }}"{{ if $foreign }} lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}"{{ end }}>{{ .Title }}</a></{{ $h }}>
+  {{- /* O nome do elemento não pode vir de variável (html/template o escapa): if/else explícito. */}}
+  {{- if eq $h "h3" }}<h3 class="post-card__title">{{ partial "post-card-link.html" . }}</h3>
+  {{- else }}<h2 class="post-card__title">{{ partial "post-card-link.html" . }}</h2>{{ end }}
   <p class="post-card__meta">
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
     <span aria-hidden="true">&middot;</span>
