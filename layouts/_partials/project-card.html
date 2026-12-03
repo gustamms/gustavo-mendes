@@ -1,0 +1,26 @@
+{{- $p := . -}}
+{{- $links := slice -}}
+{{- with $p.repo_url }}{{ $links = $links | append (dict "label" (i18n "repo") "url" .) }}{{ end -}}
+{{- with $p.demo_url }}{{ $links = $links | append (dict "label" (i18n "demo") "url" .) }}{{ end -}}
+{{- range $p.links }}{{ $links = $links | append (dict "label" (printf "%s: %s" (i18n "repo") .label) "url" .url) }}{{ end -}}
+<article class="cart{{ if $p.featured }} cart--featured{{ end }}" id="{{ $p.slug }}">
+  <div class="cart__label">
+    {{ partial "icon.html" (dict "name" "cartridge" "class" "icon icon--lg") }}
+    {{- with $p.status }}
+    <span class="badge {{ cond (eq . "active") "badge--wip" (cond (eq . "done") "badge--done" "badge--old") }}">{{ i18n (printf "project_status_%s" .) }}</span>
+    {{- end }}
+  </div>
+  <h3 class="cart__title">{{ $p.name }}</h3>
+  <p class="cart__desc">{{ partial "i18n-field.html" $p.description }}</p>
+  <div role="group" aria-label="{{ i18n "stack" }}"><ul class="tags">
+    {{- range $p.stack }}<li class="tag">{{ . }}</li>{{ end }}
+  </ul></div>
+  <div class="cart__actions">
+    {{- range $links }}
+    <a class="btn btn--secondary btn--sm" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}{{ partial "icon.html" (dict "name" "ext" "class" "icon icon--sm") }}<span class="sr-only"> {{ i18n "new_tab" }}</span></a>
+    {{- else }}
+    <span class="cart__soon">{{ i18n "soon" }}</span>
+    {{- end }}
+  </div>
+  <div class="cart__pins" aria-hidden="true"></div>
+</article>

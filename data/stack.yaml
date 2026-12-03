@@ -1,0 +1,14 @@
+# Stack agrupada, exibida em Sobre. Sem notas, só tecnologias.
+- title: { pt: "Backend", en: "Backend" }
+  items: [PHP, Laravel, Hyperf, Swoole, Go, Gin, Python, Swagger]
+- title: { pt: "Dados e mensageria", en: "Data and messaging" }
+  items: [MongoDB, MySQL, Redis, Kafka, SQS, OpenSearch]
+- title: { pt: "Cloud e observabilidade", en: "Cloud and observability" }
+  items: [AWS, Lambda, S3, Docker, LocalStack, Grafana, Dynatrace, New Relic]
+- title: { pt: "Liderança e segurança", en: "Leadership and security" }
+  items:
+    - { pt: "Gestão técnica", en: "Technical management" }
+    - Kanban
+    - Scrum
+    - OWASP
+    - { pt: "Segurança da informação", en: "Information security" }

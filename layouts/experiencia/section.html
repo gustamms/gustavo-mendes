@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{- $worlds := partial "experience.html" . -}}
+<div class="container">
+  <div class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ i18n "exp_intro" }}</p>
+  </div>
+
+  <section aria-labelledby="scores-title">
+    <h2 id="scores-title" class="sr-only">{{ i18n "high_scores" }}</h2>
+    <div role="group" aria-label="{{ i18n "high_scores_aria" }}"><ul class="scores">
+      {{- range hugo.Data.highscores }}
+      <li class="score score--{{ .color }}">
+        <p class="score__tag">{{ partial "icon.html" (dict "name" "trophy" "class" "icon icon--sm") }} {{ i18n "high_score" }}</p>
+        <p class="score__value"><span aria-hidden="true">{{ partial "i18n-field.html" .value }}</span><span class="sr-only">{{ partial "i18n-field.html" .sr }}</span></p>
+        <p class="score__desc">{{ partial "i18n-field.html" .desc }}</p>
+        <p class="score__ctx">{{ partial "i18n-field.html" .context }}</p>
+      </li>
+      {{- end }}
+    </ul></div>
+  </section>
+
+  <section class="section" aria-labelledby="trajectory-title">
+    <h2 id="trajectory-title">{{ i18n "trajectory" }}</h2>
+    <ol class="timeline">
+      {{- range $worlds }}{{ if not .c.early }}{{ partial "world.html" (dict "w" . "early" false) }}{{ end }}{{ end }}
+      {{- $early := where $worlds "c.early" true }}
+      {{- with $early }}
+      <li class="world early">
+        <span class="world__dot" aria-hidden="true">{{ partial "icon.html" "cartridge" }}</span>
+        <details class="early__box">
+          <summary class="early__sum">
+            <h3 class="early__title">{{ i18n "early_levels" }} <span class="early__hint">{{ i18n "early_levels_hint" }}</span></h3>
+            <span class="world__toggle" aria-hidden="true"></span>
+          </summary>
+          <ol class="early__list">
+            {{- range . }}{{ partial "world.html" (dict "w" . "early" true) }}{{ end }}
+          </ol>
+        </details>
+      </li>
+      {{- end }}
+    </ol>
+    <p><a href="{{ site.Params.social.linkedin }}" target="_blank" rel="noopener noreferrer">{{ i18n "linkedin_history" }}{{ partial "icon.html" (dict "name" "ext" "class" "icon icon--sm") }}<span class="sr-only"> {{ i18n "new_tab" }}</span></a></p>
+  </section>
+</div>
+{{ end }}

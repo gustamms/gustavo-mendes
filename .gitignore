@@ -1,0 +1,11 @@
+# build do Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
+node_modules/
+/_check/
+/.lighthouseci/
+.DS_Store
+.idea/
+.vscode/
+*.swp

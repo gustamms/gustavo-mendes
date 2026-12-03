@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="xp" aria-hidden="true"><span class="xp__fill"></span></div>
+<article class="container">
+  <header class="post-head">
+    <a class="backlink" href="{{ (site.GetPage "/posts").RelPermalink }}">{{ partial "icon.html" (dict "name" "left" "class" "icon icon--cursor") }}{{ i18n "back_blog" }}</a>
+    <h1>{{ .Title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time> &middot; {{ i18n "reading_time" .ReadingTime }}
+      {{- if and .Lastmod (gt .Lastmod.Unix (add .Date.Unix 86400)) .Params.lastmod }} &middot; {{ i18n "updated_on" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_medium" }}</time>{{ end }}
+    </p>
+    {{- with .Params.categories }}
+    <div role="group" aria-label="{{ i18n "categories" }}"><ul class="tags">{{ range . }}<li class="tag">{{ . }}</li>{{ end }}</ul></div>
+    {{- end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  {{- if or .PrevInSection .NextInSection }}
+  <nav class="post-nav" aria-label="Posts">
+    {{- with .PrevInSection }}<a class="btn btn--secondary" href="{{ .RelPermalink }}" rel="prev">{{ partial "icon.html" (dict "name" "left" "class" "icon icon--cursor") }}{{ i18n "prev_post" }}: {{ .Title }}</a>{{ end }}
+    {{- with .NextInSection }}<a class="btn btn--primary" href="{{ .RelPermalink }}" rel="next">{{ i18n "next_post" }}: {{ .Title }}{{ partial "icon.html" (dict "name" "cursor" "class" "icon icon--cursor") }}</a>{{ end }}
+  </nav>
+  {{- end }}
+  <p class="post-back"><a class="backlink" href="{{ (site.GetPage "/posts").RelPermalink }}">{{ partial "icon.html" (dict "name" "left" "class" "icon--cursor") }}{{ i18n "back_blog" }}</a></p>
+  <aside class="author dialog" aria-label="{{ i18n "author_more" }}">
+    <p class="dialog__name">GM</p>
+    <p class="dialog__text">{{ i18n "author_line" }} &rarr; <a href="{{ (site.GetPage "/sobre").RelPermalink }}">{{ i18n "author_more" }}</a></p>
+  </aside>
+</article>
+{{ end }}

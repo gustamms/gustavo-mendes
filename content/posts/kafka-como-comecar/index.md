@@ -1,6 +1,6 @@
 ---
 title: "Como começar com Kafka"
-draft: false
+draft: true
 date: 2024-12-26T09:16:45.000Z
 description: "Um breve conteúdo sobre Kafka"
 categories:
@@ -63,7 +63,6 @@ Emphasis, aka italics, with asterisks or underscores. **Strong emphasis**, aka b
 
 ## Task:
 
-{{< task-list >}}
 
 - [x] Write the press release
 - [ ] Update the website

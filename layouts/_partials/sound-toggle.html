@@ -1,0 +1,5 @@
+{{- /* Escondido por padrão; o JS revela (sem JS não existe controle quebrado). */ -}}
+<button class="sound" type="button" aria-label="{{ i18n "sound" }}" aria-pressed="false" hidden data-text-on="{{ i18n "sound_on" }}" data-text-off="{{ i18n "sound_off" }}" data-label="{{ i18n "sound" }}" data-error="{{ i18n "sound_error" }}">
+  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sound-off"/></svg>
+  <span class="sound__label">{{ i18n "sound" }}:</span> <span class="sound__state">{{ i18n "sound_off" }}</span>
+</button>

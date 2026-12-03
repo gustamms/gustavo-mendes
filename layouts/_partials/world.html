@@ -1,0 +1,51 @@
+{{- /* Um "mundo" (empresa) da timeline. Entrada: dict "w" (item de experience.html) "early" bool */ -}}
+{{- $w := .w -}}{{- $c := $w.c -}}{{- $early := .early -}}
+{{- $multi := gt (len $c.roles) 1 -}}
+{{- $loc := partial "i18n-field.html" $c.location -}}
+{{- $period := printf `<time datetime="%s">%s</time> &ndash; %s` $w.start (partial "fmt-ym.html" $w.start) (cond $w.current (i18n "present") (printf `<time datetime="%s">%s</time>` $w.end (partial "fmt-ym.html" $w.end))) -}}
+{{- $r0 := index $c.roles 0 -}}
+<li class="world{{ if $w.current }} world--current{{ end }}">
+  <span class="world__dot" aria-hidden="true">{{ partial "icon.html" (cond $w.current "star" "coin") }}</span>
+  {{- if $early }}
+  <div class="world__card">
+    <div class="world__head world__head--static">
+      <h4 class="world__company">{{ if $c.company_url }}<a href="{{ $c.company_url }}" rel="noopener">{{ $c.company }}</a>{{ else }}{{ $c.company }}{{ end }}</h4>
+      <p class="world__meta">{{ partial "i18n-field.html" $r0.title }} &middot; {{ $period | safeHTML }}{{ with $loc }} &middot; {{ . }}{{ end }}</p>
+    </div>
+    <ol class="stages">
+      <li class="stage"><p>{{ partial "i18n-field.html" $r0.summary }}</p></li>
+    </ol>
+  </div>
+  {{- else }}
+  <details class="world__card"{{ if $w.current }} open{{ end }}>
+    <summary class="world__head">
+      <span class="world__tagline">
+        {{- if $w.current }}<span class="badge badge--now">{{ i18n "current_level" }}</span>{{ end }}
+        <span class="muted" aria-hidden="true">{{ i18n "world_n" $w.n }}</span>
+      </span>
+      <h3 class="world__company">{{ $c.company }}</h3>
+      <span class="world__meta world__meta--block">{{ if not $multi }}{{ partial "i18n-field.html" $r0.title }} &middot; {{ end }}{{ $period | safeHTML }}{{ with $loc }} &middot; {{ . }}{{ end }}</span>
+      <span class="world__toggle" aria-hidden="true"></span>
+    </summary>
+    <ol class="stages">
+      {{- range $c.roles }}
+      <li class="stage">
+        {{- if $multi }}
+        <h4 class="stage__role">{{ partial "i18n-field.html" .title }}{{ if .interim }} <span class="muted">({{ i18n "interim" }})</span>{{ end }}</h4>
+        <p class="stage__meta"><time datetime="{{ .start }}">{{ partial "fmt-ym.html" .start }}</time> &ndash; {{ if .end }}<time datetime="{{ .end }}">{{ partial "fmt-ym.html" .end }}</time>{{ else }}{{ i18n "present" }}{{ end }}</p>
+        {{- end }}
+        <p>{{ partial "i18n-field.html" .summary }}</p>
+        {{- with .highlights }}
+        <ul class="stage__wins">
+          {{- range . }}<li>{{ partial "i18n-field.html" . }}</li>{{ end }}
+        </ul>
+        {{- end }}
+        {{- with .stack }}
+        <div role="group" aria-label="{{ i18n "stack" }}"><ul class="tags">{{ range . }}<li class="tag">{{ . }}</li>{{ end }}</ul></div>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+  </details>
+  {{- end }}
+</li>

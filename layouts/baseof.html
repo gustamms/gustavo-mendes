@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body>
+  {{- partial "sprite.html" . -}}
+  <a class="skip-link" href="#conteudo">{{ i18n "skip" }}</a>
+  {{- partial "header.html" . -}}
+  <main id="conteudo" tabindex="-1">
+    {{- block "main" . }}{{ end -}}
+  </main>
+  {{- partial "footer.html" . -}}
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <div id="oneup" class="oneup" role="status" aria-live="polite" hidden>
+    <span class="oneup__txt"><span class="oneup__badge" aria-hidden="true">1UP!</span> {{ i18n "konami" }}</span>
+    <button class="oneup__close" type="button" aria-label="{{ i18n "konami_close" }}">&times;</button>
+  </div>
+  {{- partial "scripts.html" . -}}
+</body>
+</html>

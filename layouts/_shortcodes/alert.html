@@ -1,0 +1,4 @@
+<aside class="alert alert--{{ .Get 0 }}" role="note">
+  {{- with .Get 1 }}<p class="alert__title">{{ . }}</p>{{ end }}
+  {{ .Inner | markdownify }}
+</aside>

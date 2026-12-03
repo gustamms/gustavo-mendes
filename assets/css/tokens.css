@@ -1,0 +1,35 @@
+/* Fontes pixel (self-hosted, SIL OFL 1.1). Caminhos relativos ao CSS (site vive em subpath). */
+@font-face{font-family:"Pixelify Sans";src:url("../fonts/pixelify-sans-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Press Start 2P";src:url("../fonts/press-start-2p-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  /* cores */
+  --c-bg:#1B1B3A; --c-surface:#2A2A5C; --c-surface-hi:#343470; --c-sunken:#12122B;
+  --c-text:#FFF8E7; --c-text-muted:#B9B8E6; --c-line:#7F7DD0; --c-ink:#1B1B3A;
+  --c-yellow:#FFD23F; --c-pink:#FF5D8F; --c-cyan:#4DE1FF; --c-green:#6BE675;
+  --c-orange:#FF9F43; --c-red:#FF6B6B; --c-visited:#C7B5FF; --c-disabled:#8F8EC4;
+  --c-shadow:#0B0B22; --c-focus:var(--c-yellow);
+  --c-grass:#2FA84F; --c-soil:#8A4B2A;
+  /* tipografia: só 2 fontes pixel; corpo e código usam fontes do sistema */
+  --f-pixel:"Pixelify Sans",ui-monospace,Menlo,Consolas,monospace;
+  --f-display:"Press Start 2P","Pixelify Sans",ui-monospace,monospace;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-code:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --fs-display:1.5rem; --fs-h1:2.25rem; --fs-h2:1.75rem; --fs-h3:1.375rem; --fs-h4:1.125rem;
+  --fs-ui:.875rem; --fs-body:1rem; --fs-small:.875rem; --fs-code:.875rem; --fs-score:2.5rem;
+  /* espaço */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px;
+  --s-10:40px; --s-12:48px; --s-16:64px; --s-20:80px;
+  --px:4px; --tap:44px; --container:1120px; --measure:68ch; --gutter:16px;
+  /* camadas */
+  --z-card:1; --z-progress:90; --z-header:100; --z-tabbar:100; --z-dialog:200;
+  --z-banner:900; --z-fx:950; --z-skip:1000;
+  /* motion */
+  --dur-1:80ms; --dur-2:150ms; --dur-3:300ms; --ease-step:steps(3,end); --ease-snap:steps(2,end);
+  --tabbar-h:60px;
+  color-scheme:dark;
+}
+@media (min-width:768px){
+  :root{--fs-display:2rem; --fs-h1:3rem; --fs-h2:2rem; --fs-h3:1.5rem; --fs-h4:1.25rem;
+        --fs-ui:1rem; --fs-body:1.125rem; --fs-code:.9375rem; --fs-score:3.5rem; --gutter:24px}
+}

@@ -1,0 +1,15 @@
+{{- /* Valida e ordena data/projects.yaml. Retorna lista de mapas (sem hidden). Ordem: featured, order, year desc. */ -}}
+{{- $out := slice -}}
+{{- range $i, $p := hugo.Data.projects -}}
+  {{- if not $p.hidden -}}
+    {{- range slice "slug" "name" "description" "stack" -}}
+      {{- if not (index $p .) -}}{{- errorf "data/projects.yaml: item %d (%v) sem o campo obrigatório %q" $i $p.name . -}}{{- end -}}
+    {{- end -}}
+    {{- with $p.status -}}{{- if not (in (slice "active" "done" "archived") .) -}}{{- errorf "data/projects.yaml: %s: status inválido %q (use active, done ou archived)" $p.slug . -}}{{- end -}}{{- end -}}
+    {{- $k := add (mul (cond $p.featured 0 1) 100000000) (mul (int (default 999 $p.order)) 10000) (sub 9999 (int (default 0 $p.year))) -}}
+    {{- $out = $out | append (dict "k" $k "p" $p) -}}
+  {{- end -}}
+{{- end -}}
+{{- $res := slice -}}
+{{- range sort $out "k" "asc" -}}{{- $res = $res | append .p -}}{{- end -}}
+{{- return $res -}}

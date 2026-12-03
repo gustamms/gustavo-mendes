@@ -1,0 +1,17 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "attr-quotes": "off",
+    "doctype-style": "off",
+    "no-trailing-whitespace": "off",
+    "void-style": "off",
+    "attribute-boolean-style": "off",
+    "attribute-empty-style": "off",
+    "no-inline-style": "off",
+    "no-dup-class": "warn",
+    "unique-landmark": "warn",
+    "aria-label-misuse": "warn",
+    "element-required-content": "warn",
+    "prefer-native-element": "warn"
+  }
+}

@@ -1,0 +1,20 @@
+[[main]]
+  identifier = "experiencia"
+  name = "Experience"
+  pageRef = "/experiencia"
+  weight = 10
+[[main]]
+  identifier = "projetos"
+  name = "Projects"
+  pageRef = "/projetos"
+  weight = 20
+[[main]]
+  identifier = "sobre"
+  name = "About"
+  pageRef = "/sobre"
+  weight = 30
+[[main]]
+  identifier = "blog"
+  name = "Blog"
+  pageRef = "/posts"
+  weight = 40

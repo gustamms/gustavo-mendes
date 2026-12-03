@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{- $av := resources.Get "img/avatar.png" -}}
+<div class="gameover sky">
+  <div class="container stack">
+    <img class="avatar pbox" src="{{ $av.RelPermalink }}" width="32" height="32" alt="" decoding="async">
+    <p class="px-display gameover__title" aria-hidden="true">{{ i18n "e404_game_over" }}</p>
+    <h1>{{ i18n "e404_title" }}{{ if eq site.Language.Lang "pt" }} <span lang="en" class="muted">&middot; Page not found</span>{{ end }}</h1>
+    <p>{{ i18n "e404_text" }}{{ if eq site.Language.Lang "pt" }} <span lang="en" class="muted">This address doesn't exist or has moved.</span>{{ end }}</p>
+    <p class="px-display gameover__continue" aria-hidden="true">{{ i18n "e404_continue" | upper }} <span class="gameover__count" id="count">10</span></p>
+    <div class="gameover__actions">
+      <a class="btn btn--primary" href="{{ site.Home.RelPermalink }}">{{ partial "icon.html" (dict "name" "cursor" "class" "icon icon--cursor") }}{{ i18n "e404_yes" }}</a>
+      {{- range hugo.Sites }}{{ if ne .Language.Lang site.Language.Lang }}
+      <a class="btn btn--secondary" href="{{ .Home.RelPermalink }}" lang="{{ .Language.Locale }}">{{ if eq .Language.Lang "en" }}Home in English{{ else }}Início em português{{ end }}</a>
+      {{- end }}{{ end }}
+    </div>
+    <p>{{ i18n "e404_direct" }}
+      {{- range $i, $m := site.Menus.main }}{{ if $i }} &middot;{{ end }} <a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+    </p>
+  </div>
+</div>
+{{ end }}

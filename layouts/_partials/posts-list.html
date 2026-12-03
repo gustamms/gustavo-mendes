@@ -1,0 +1,7 @@
+{{- /* Posts do idioma atual + (em idiomas não padrão) posts do idioma padrão sem tradução. Mais novos primeiro. */ -}}
+{{- $posts := where site.RegularPages "Type" "posts" -}}
+{{- $def := (index hugo.Sites 0) -}}
+{{- if ne $def.Language.Lang site.Language.Lang -}}
+  {{- $posts = $posts | append (where (where $def.RegularPages "Type" "posts") "IsTranslated" false) -}}
+{{- end -}}
+{{- return (sort $posts "Date" "desc") -}}

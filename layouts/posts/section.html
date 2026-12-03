@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $posts := partial "posts-list.html" . -}}
+<div class="container">
+  <div class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ i18n "blog_desc" }}</p>
+    {{- with .OutputFormats.Get "rss" }}<p><a href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }} {{ i18n "rss" }}</a></p>{{ end }}
+  </div>
+  {{- if $posts }}
+  {{- $foreign := false }}{{ range $posts }}{{ if ne .Language.Lang site.Language.Lang }}{{ $foreign = true }}{{ end }}{{ end }}
+  {{- if $foreign }}<p class="notice dialog" role="note"><span>{{ i18n "pt_only_notice" }}</span></p>{{ end }}
+  <div class="post-list">
+    {{- range $posts }}{{ partial "post-card.html" . }}{{ end }}
+  </div>
+  {{- if eq (len $posts) 1 }}<p class="empty-note">{{ i18n "blog_one" }}</p>{{ end }}
+  {{- else }}
+  <div class="dialog dialog--narrow"><p class="dialog__name">GM</p><p class="dialog__text">{{ i18n "blog_empty" }}</p></div>
+  {{- end }}
+</div>
+{{ end }}

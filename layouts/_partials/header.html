@@ -1,0 +1,21 @@
+{{- $page := . -}}
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="logo" href="{{ site.Home.RelPermalink }}" aria-label="{{ i18n "home_aria" }}" data-logo>
+      {{ partial "icon.html" "star" }}<span>GM</span>
+    </a>
+    <nav class="site-nav" aria-label="{{ i18n "nav_main" }}">
+      <ul>
+        {{- range site.Menus.main }}
+        {{- $exact := $page.Eq .Page }}
+        {{- $in := and (not $exact) (and .Page ($page.IsDescendant .Page)) }}
+        <li><a href="{{ .URL }}"{{ if $exact }} aria-current="page"{{ else if $in }} aria-current="true"{{ end }}>{{ partial "icon.html" (dict "name" "cursor" "class" "icon--cursor nav__cursor") }}<span>{{ .Name }}</span></a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <div class="site-header__tools">
+      {{ partial "lang-switch.html" . }}
+      {{ partial "sound-toggle.html" . }}
+    </div>
+  </div>
+</header>

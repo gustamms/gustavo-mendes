@@ -1,17 +1,112 @@
-[latestPosts]
-    other = 'Últimas publicações'
-    
-[readMore]
-    other = 'Ler mais'
+skip = "Pular para o conteúdo"
+nav_main = "Principal"
+nav_lang = "Idioma / Language"
+nav_social = "Redes sociais"
+home_aria = "Gustavo Mendes, página inicial"
+new_tab = "(abre em nova aba)"
+lang_home_note = "(página inicial)"
 
-[summary]
-    other = 'Sumário'
+sound = "Som"
+sound_off = "desligado"
+sound_on = "ligado"
+sound_error = "Não foi possível ativar o som neste navegador."
 
-[estimatedReadingTime]
-    other = 'Tempo estimado de leitura: %d minutos'
+role_line = "Tech Manager @ PicPay"
+tagline = "Liderança, arquitetura e sistemas distribuídos."
+hero_blurb = "Comecei no back-end, hoje lidero times e ainda mexo em código por esporte. Aqui ficam minha trajetória, meus projetos e algumas anotações."
+avatar_alt = "Avatar em pixel art de Gustavo Mendes"
+cta_experience = "Ver experiência"
+press_start = "Press start"
+choose_stage = "Escolha sua fase"
+choose_stage_hint = "Quatro fases, nenhuma com chefão. Prometo."
+featured = "Destaques"
+more_items = "Mais itens"
+latest_post = "Último post"
+all_posts = "Ver todos os posts"
+all_projects = "Ver todos os projetos"
 
-[404_title]
-    other = 'Página não encontrada'
+stage_experience = "Experiência"
+stage_experience_desc = "Fases da carreira, do suporte ao time de liderança."
+stage_projects = "Projetos"
+stage_projects_desc = "Cartuchos de código, jogos e experimentos."
+stage_about = "Sobre"
+stage_about_desc = "O personagem por trás do teclado."
+stage_blog = "Blog"
+stage_blog_desc = "Diário de bordo: arquitetura, backend e cloud."
 
-[404_text]
-    other = 'Parece que você seguiu um link quebrado ou inseriu um URL que não existe neste site.'
+exp_intro = "Da central de suporte ao time de Prevenção a Fraudes: cada fase deixou um power-up."
+high_scores = "Recordes"
+high_scores_aria = "Conquistas em números"
+high_score = "Recorde"
+trajectory = "Trajetória"
+current_level = "Nível atual"
+world_n = "Mundo {{ . }}"
+early_levels = "Fases iniciais"
+early_levels_hint = "Antes do código: suporte, QA, help desk e audiovisual."
+present = "atual"
+linkedin_history = "Histórico completo no LinkedIn"
+stack = "Stack"
+interim = "interino"
+months_short = "jan,fev,mar,abr,mai,jun,jul,ago,set,out,nov,dez"
+
+about_title = "Sobre"
+about_dialog_name = "Gustavo"
+education = "Formação"
+certifications = "Certificações"
+expired = "expirada"
+unlocked_before = "desbloqueada antes"
+about_cta = "Falar no LinkedIn"
+languages = "Idiomas"
+languages_list = "Português (nativo) · Inglês (profissional completo) · Espanhol (elementar)"
+photo_alt = "Foto de Gustavo Mendes"
+stack_title = "Stack e ferramentas"
+
+projects_intro = "Jogos, apps e estudos. O que está no GitHub e merece palco."
+project_status_active = "Em andamento"
+project_status_done = "Concluído"
+project_status_archived = "Arquivado"
+repo = "Código"
+demo = "Demo"
+soon = "Em breve"
+project_image_alt = "Cartucho do projeto"
+
+blog_title = "Blog"
+blog_desc = "Notas sobre arquitetura, backend e cloud: o que eu não quero ter que reaprender."
+blog_empty = "Nenhum post aqui ainda."
+blog_one = "1 post por enquanto. Mais em breve."
+blog_read_pt = "Ver posts em português (PT)"
+reading_time = "{{ . }} min de leitura"
+updated_on = "atualizado em"
+back_blog = "Voltar ao blog"
+prev_post = "Anterior"
+next_post = "Próxima fase"
+table_label = "Tabela (role para ver mais colunas)"
+pt_only_notice = "Este post só existe em português (PT)."
+pt_badge_label = "Post em português"
+rss = "RSS"
+categories = "Categorias"
+author_line = "Gustavo, Tech Manager @ PicPay"
+author_more = "Sobre o autor"
+
+copy = "Copiar"
+copied = "Copiado!"
+copy_fail = "Não deu para copiar. Selecione o código manualmente."
+code_label = "Código"
+
+konami = "Você achou o código Konami."
+konami_close = "Fechar aviso"
+konami_hint = "Dica: tente o código Konami."
+
+e404_game_over = "GAME OVER"
+e404_title = "Página não encontrada"
+e404_text = "Esse endereço não existe ou mudou de lugar."
+e404_continue = "Continuar?"
+e404_yes = "Sim: ir para a Home"
+e404_en = "Home in English"
+e404_direct = "Ou vá direto:"
+
+footer_code = "Código deste site"
+footer_made = "Feito com"
+footer_made_end = "e pixels"
+footer_love = "amor"
+footer_credits = "Fontes: Pixelify Sans e Press Start 2P (SIL OFL 1.1)."

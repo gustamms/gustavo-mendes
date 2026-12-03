@@ -1,0 +1,13 @@
+[goldmark]
+  [goldmark.renderer]
+    unsafe = false
+  [goldmark.parser]
+    autoHeadingIDType = "github"
+[highlight]
+  noClasses = false          # classes CSS (assets/css/prose.css), sem estilos inline
+  guessSyntax = false
+  lineNos = false
+  tabWidth = 2
+[tableOfContents]
+  startLevel = 2
+  endLevel = 3

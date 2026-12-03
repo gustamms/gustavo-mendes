@@ -1,0 +1,7 @@
+{{- /* "2026-08" => "ago/2026" (pt) | "Aug 2026" (en); "2015" => "2015" */ -}}
+{{- $s := printf "%v" . -}}
+{{- $p := split $s "-" -}}
+{{- if lt (len $p) 2 -}}{{- return $s -}}{{- end -}}
+{{- $months := split (i18n "months_short") "," -}}
+{{- $m := index $months (sub (int (strings.TrimLeft "0" (index $p 1))) 1) -}}
+{{- if eq site.Language.Lang "pt" -}}{{- return (printf "%s/%s" $m (index $p 0)) -}}{{- else -}}{{- return (printf "%s %s" $m (index $p 0)) -}}{{- end -}}

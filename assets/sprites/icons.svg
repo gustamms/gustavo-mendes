@@ -1,0 +1,33 @@
+<svg class="sprite-defs" width="0" height="0" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-cursor" viewBox="0 0 4 7"><path d="M0 0h1v7H0z M1 1h1v5H1z M2 2h1v3H2z M3 3h1v1H3z"/></symbol>
+<symbol id="i-down" viewBox="0 0 7 4"><path d="M0 0h7v1H0z M1 1h5v1H1z M2 2h3v1H2z M3 3h1v1H3z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 7 7"><path d="M2 0h5v1H2z M6 1h1v4H6z M5 1h1v1H5z M4 2h1v1H4z M3 3h1v1H3z M2 4h1v1H2z M1 5h1v1H1z M0 6h1v1H0z"/></symbol>
+<symbol id="i-left" viewBox="0 0 4 7"><path d="M3 0h1v7H3z M2 1h1v5H2z M1 2h1v3H1z M0 3h1v1H0z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 8 7"><path d="M1 0h2v1H1z M5 0h2v1H5z M0 1h8v3H0z M1 4h6v1H1z M2 5h4v1H2z M3 6h2v1H3z"/></symbol>
+<symbol id="i-star" viewBox="0 0 8 7"><path d="M3 0h2v2H3z M0 2h8v1H0z M1 3h6v1H1z M2 4h4v2H2z M1 6h2v1H1z M5 6h2v1H5z"/></symbol>
+<symbol id="i-coin" viewBox="0 0 8 8"><path fill-rule="evenodd" d="M2 0h4v1H2z M1 1h6v1H1z M0 2h8v4H0z M1 6h6v1H1z M2 7h4v1H2z M3 2h2v4H3z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 8 8"><path d="M0 0h8v2H0z M1 2h6v1H1z M2 3h4v1H2z M3 4h2v2H3z M2 6h4v1H2z M1 7h6v1H1z"/></symbol>
+<symbol id="i-cartridge" viewBox="0 0 8 8"><path fill-rule="evenodd" d="M1 0h6v1H1z M0 1h8v7H0z M2 2h4v3H2z"/></symbol>
+<symbol id="i-sound-on" viewBox="0 0 8 8"><path d="M0 3h2v2H0z M2 2h1v4H2z M3 1h1v6H3z M6 2h1v1H6z M7 3h1v2H7z M6 5h1v1H6z"/></symbol>
+<symbol id="i-sound-off" viewBox="0 0 8 8"><path d="M0 3h2v2H0z M2 2h1v4H2z M3 1h1v6H3z M5 2h1v1H5z M7 2h1v1H7z M6 3h1v2H6z M5 5h1v1H5z M7 5h1v1H7z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 8 8"><path fill-rule="evenodd" d="M0 0h8v8H0z M1 1h1v1H1z M1 3h1v4H1z M3 3h1v4H3z M4 3h2v1H4z M6 4h1v3H6z"/></symbol>
+<symbol id="i-github" viewBox="0 0 8 8"><path d="M0 0h2v1H0z M6 0h2v1H6z M0 1h8v2H0z M0 3h2v1H0z M3 3h2v1H3z M6 3h2v1H6z M0 4h8v2H0z M1 6h6v1H1z M2 7h4v1H2z"/></symbol>
+<symbol id="i-x" viewBox="0 0 8 8"><path d="M0 0h2v1H0z M6 0h2v1H6z M1 1h2v1H1z M5 1h2v1H5z M2 2h4v1H2z M3 3h2v2H3z M2 5h4v1H2z M1 6h2v1H1z M5 6h2v1H5z M0 7h2v1H0z M6 7h2v1H6z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 8 8"><path fill-rule="evenodd" d="M0 0h8v8H0z M1 1h6v6H1z M3 3h2v2H3z M5 1h1v1H5z"/></symbol>
+<symbol id="i-rss" viewBox="0 0 8 8"><path d="M0 0h3v1H0z M3 1h2v1H3z M5 2h1v1H5z M6 3h1v1H6z M7 4h1v4H7z M0 3h2v1H0z M2 4h1v1H2z M3 5h1v3H3z M0 6h2v2H0z"/></symbol>
+<!-- bandeiras pixel art (19x13), cores próprias; decorativas -->
+<symbol id="i-flag-br" viewBox="0 0 19 13">
+  <rect width="19" height="13" fill="#009C3B"/>
+  <path fill="#FFDF00" d="M8 1h3v1H8z M7 2h5v1H7z M5 3h9v1H5z M4 4h11v1H4z M2 5h15v1H2z M1 6h17v1H1z M2 7h15v1H2z M4 8h11v1H4z M5 9h9v1H5z M7 10h5v1H7z M8 11h3v1H8z"/>
+  <path fill="#002776" d="M7 4h5v1H7z M6 5h7v3H6z M7 8h5v1H7z"/>
+  <path fill="#FFFFFF" d="M6 6h7v1H6z"/>
+</symbol>
+<symbol id="i-flag-us" viewBox="0 0 19 13">
+  <rect width="19" height="13" fill="#FFFFFF"/>
+  <path fill="#B22234" d="M0 0h19v1H0z M0 2h19v1H0z M0 4h19v1H0z M0 6h19v1H0z M0 8h19v1H0z M0 10h19v1H0z M0 12h19v1H0z"/>
+  <rect width="8" height="7" fill="#3C3B6E"/>
+  <path fill="#FFFFFF" d="M1 1h1v1H1z M3 1h1v1H3z M5 1h1v1H5z M7 1h1v1H7z M2 3h1v1H2z M4 3h1v1H4z M6 3h1v1H6z M1 5h1v1H1z M3 5h1v1H3z M5 5h1v1H5z M7 5h1v1H7z"/>
+</symbol>
+</defs>
+</svg>

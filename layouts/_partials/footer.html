@@ -1,0 +1,20 @@
+<footer class="site-footer">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="container site-footer__inner">
+    <nav aria-label="{{ i18n "nav_social" }}">
+      <ul class="social">
+        {{- $s := site.Params.social }}
+        <li><a href="{{ $s.linkedin }}" rel="noopener">{{ partial "icon.html" "linkedin" }}LinkedIn{{ partial "icon.html" (dict "name" "ext" "class" "icon--sm") }}</a></li>
+        <li><a href="{{ $s.github }}" rel="noopener">{{ partial "icon.html" "github" }}GitHub{{ partial "icon.html" (dict "name" "ext" "class" "icon--sm") }}</a></li>
+        <li><a href="{{ $s.x }}" rel="noopener">{{ partial "icon.html" "x" }}X{{ partial "icon.html" (dict "name" "ext" "class" "icon--sm") }}</a></li>
+        <li><a href="{{ $s.instagram }}" rel="noopener">{{ partial "icon.html" "instagram" }}Instagram{{ partial "icon.html" (dict "name" "ext" "class" "icon--sm") }}</a></li>
+        {{- with site.Home.OutputFormats.Get "rss" }}
+        <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }}{{ i18n "rss" }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <p class="site-footer__copy">&copy; {{ now.Year }} Gustavo Mendes &middot; <a href="{{ $s.repo }}" rel="noopener">{{ i18n "footer_code" }}</a> &middot; {{ i18n "footer_made" }} {{ partial "icon.html" (dict "name" "heart" "class" "icon--sm") }}<span class="sr-only"> {{ i18n "footer_love" }}</span> {{ i18n "footer_made_end" }}</p>
+    <p class="muted">{{ i18n "konami_hint" }}</p>
+    <p class="muted site-footer__copy">{{ i18n "footer_credits" }}</p>
+  </div>
+</footer>

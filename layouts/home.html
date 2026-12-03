@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{- $s := site.Params.social -}}
+{{- $keys := dict "experiencia" "experience" "projetos" "projects" "sobre" "about" "blog" "blog" -}}
+{{- $icons := dict "experiencia" "trophy" "projetos" "cartridge" "sobre" "star" "blog" "coin" -}}
+<section class="hero sky" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    {{- $av := resources.Get "img/avatar.png" }}
+    <img class="avatar pbox" src="{{ $av.RelPermalink }}" width="32" height="32" alt="{{ i18n "avatar_alt" }}" decoding="async" fetchpriority="high">
+    <div class="hero__text">
+      <h1 id="hero-title">Gustavo Mendes</h1>
+      <p class="hero__role">{{ i18n "role_line" }}</p>
+      <p class="hero__focus">{{ i18n "tagline" }}</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="{{ (site.GetPage "/experiencia").RelPermalink }}" data-sfx="select">{{ partial "icon.html" (dict "name" "cursor" "class" "icon icon--cursor") }}{{ i18n "cta_experience" }}</a>
+        <a class="btn btn--secondary" href="#fases" data-start>{{ partial "icon.html" (dict "name" "cursor" "class" "icon icon--cursor blink") }}{{ i18n "press_start" }}</a>
+      </div>
+      <ul class="social">
+        <li><a href="{{ $s.linkedin }}" rel="noopener">{{ partial "icon.html" "linkedin" }}LinkedIn{{ partial "icon.html" (dict "name" "ext" "class" "icon--sm") }}</a></li>
+        <li><a href="{{ $s.github }}" rel="noopener">{{ partial "icon.html" "github" }}GitHub{{ partial "icon.html" (dict "name" "ext" "class" "icon--sm") }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+</section>
+
+<section class="section container" aria-labelledby="fases">
+  <h2 id="fases" class="section-title" tabindex="-1">{{ i18n "choose_stage" }}</h2>
+  <p class="section-hint">{{ i18n "choose_stage_hint" }}</p>
+  <ul class="stages-grid">
+    {{- range site.Menus.main }}
+    {{- $k := index $keys .Identifier }}
+    <li><a class="stage-card" href="{{ .URL }}" data-sfx="select">
+      <span class="stage-card__icon">{{ partial "icon.html" (dict "name" (index $icons .Identifier) "class" "icon icon--lg") }}</span>
+      <span>
+        <span class="stage-card__name">{{ .Name }}</span>
+        <span class="stage-card__desc">{{ i18n (printf "stage_%s_desc" $k) }}</span>
+      </span>
+    </a></li>
+    {{- end }}
+  </ul>
+</section>
+
+{{- $featured := slice }}
+{{- range partial "projects.html" . }}{{ if and .featured (lt (len $featured) 3) }}{{ $featured = $featured | append . }}{{ end }}{{ end }}
+{{- with $featured }}
+<section class="container" aria-labelledby="destaques">
+  <h2 id="destaques" class="section-title">{{ i18n "featured" }}</h2>
+  <div class="card-grid">
+    {{- range . }}{{ partial "project-card.html" . }}{{ end }}
+  </div>
+  <p class="mt-6"><a class="btn btn--secondary" href="{{ (site.GetPage "/projetos").RelPermalink }}">{{ i18n "all_projects" }}</a></p>
+</section>
+{{- end }}
+
+{{- with first 1 (partial "posts-list.html" .) }}
+<section class="container section" aria-labelledby="ultimo-post">
+  <h2 id="ultimo-post" class="section-title">{{ i18n "latest_post" }}</h2>
+  <div class="post-list">
+    {{- range . }}{{ partial "post-card.html" (dict "p" . "h" "h3") }}{{ end }}
+  </div>
+  <p><a href="{{ (site.GetPage "/posts").RelPermalink }}">{{ i18n "all_posts" }}</a></p>
+</section>
+{{- end }}
+{{ end }}

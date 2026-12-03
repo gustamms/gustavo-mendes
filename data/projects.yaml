@@ -1,0 +1,54 @@
+# Projetos. Edite este arquivo para atualizar /projetos/ e a home.
+# Obrigatórios: slug, name, description {pt,en} (<= 140 caracteres), stack [..].
+# Opcionais: repo_url, demo_url, links [{label,url}], status (active|done|archived), year,
+#            featured, order (menor primeiro), hidden.
+# Ordenação: featured, depois order, depois year (mais novo primeiro).
+
+- slug: sussurros-da-mata
+  name: Sussurros da Mata
+  description:
+    pt: "Jogo autoral inspirado em Gambit. Aqui o 8 bits deixa de ser estética e vira ofício."
+    en: "An original game inspired by Gambit. Here 8 bits stops being aesthetics and becomes craft."
+  stack: [Game dev]
+  repo_url: https://github.com/gustamms/sussurros-da-mata
+  status: active
+  year: 2026
+  featured: true
+  order: 1
+
+- slug: estante-reader
+  name: Estante Reader
+  description:
+    pt: "Biblioteca e leitor digital de quadrinhos, EPUB e PDF, com leitura guiada e OCR."
+    en: "Digital library and reader for comics, EPUB and PDF, with guided reading and OCR."
+  stack: [Kotlin, Android, OCR]
+  repo_url: https://github.com/gustamms/estante-reader
+  status: active
+  year: 2026
+  featured: true
+  order: 2
+
+- slug: rinha-de-backend-2024
+  name: Rinha de Backend 2024
+  description:
+    pt: "A mesma API em Go e em PHP/Hyperf para a Rinha: performance e concorrência na prática."
+    en: "The same API in Go and in PHP/Hyperf for the Rinha: performance and concurrency in practice."
+  stack: [Go, PHP, Hyperf]
+  links:
+    - { label: "Go", url: https://github.com/gustamms/golang-rinha-be-2024 }
+    - { label: "PHP/Hyperf", url: https://github.com/gustamms/hyperf-rinha-2024 }
+  status: done
+  year: 2024
+  featured: true
+  order: 3
+
+- slug: entendendo-algoritmos
+  name: Entendendo Algoritmos
+  description:
+    pt: "Anotações e exercícios do livro Entendendo Algoritmos, em PHP."
+    en: "Notes and exercises from the book Grokking Algorithms, in PHP."
+  stack: [PHP]
+  repo_url: https://github.com/gustamms/anotacooes-entendendo-algoritmos
+  status: done
+  year: 2023
+  order: 10

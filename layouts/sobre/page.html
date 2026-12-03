@@ -1,0 +1,56 @@
+{{ define "main" }}
+{{- $photo := resources.Get "img/profile-picture.png" -}}
+{{- $photo = $photo.Fill "480x480 q80 webp Center" -}}
+<div class="container">
+  <div class="page-head"><h1>{{ .Title }}</h1></div>
+  <div class="split">
+    <div class="about-side">
+      <img class="photo" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ i18n "photo_alt" }}" decoding="async">
+      <a class="btn btn--primary" href="{{ site.Params.social.linkedin }}" target="_blank" rel="noopener noreferrer">{{ i18n "about_cta" }}{{ partial "icon.html" (dict "name" "ext" "class" "icon icon--sm") }}<span class="sr-only"> {{ i18n "new_tab" }}</span></a>
+      <ul class="social">
+        <li><a href="{{ site.Params.social.github }}" rel="noopener">{{ partial "icon.html" "github" }}GitHub</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="dialog"><p class="dialog__name">{{ i18n "about_dialog_name" }}</p><div class="prose prose--full">{{ .Content }}</div></div>
+      <p class="muted mt-4"><strong>{{ i18n "languages" }}:</strong> {{ i18n "languages_list" }}</p>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="stack-title">
+    <h2 id="stack-title">{{ i18n "stack_title" }}</h2>
+    {{- range hugo.Data.stack }}
+    <div class="stack-group">
+      <h3>{{ partial "i18n-field.html" .title }}</h3>
+      <ul class="tags">{{ range .items }}<li class="tag">{{ partial "i18n-field.html" . }}</li>{{ end }}</ul>
+    </div>
+    {{- end }}
+  </section>
+
+  <section aria-labelledby="edu-title">
+    <h2 id="edu-title">{{ i18n "education" }}</h2>
+    <ul class="edu">
+      {{- range hugo.Data.education.education }}
+      <li class="edu__item">
+        <p class="edu__course">{{ partial "i18n-field.html" .course }}</p>
+        <p>{{ .institution }}</p>
+        <p class="muted">{{ if eq .start .end }}{{ .start }}{{ else }}{{ .start }} &ndash; {{ .end }}{{ end }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="cert-title">
+    <h2 id="cert-title">{{ i18n "certifications" }}</h2>
+    <ul class="nolist">
+      {{- range hugo.Data.education.certifications }}
+      <li class="cert">
+        <span class="cert__icon">{{ partial "icon.html" (dict "name" "trophy" "class" "icon icon--lg") }}</span>
+        <span><strong>{{ .name }}{{ if .expired }} ({{ i18n "expired" }}){{ end }}</strong> <span class="muted">&middot; {{ .issuer }}</span></span>
+        {{- if .expired }}<span class="badge badge--old">{{ i18n "unlocked_before" }}</span>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+</div>
+{{ end }}

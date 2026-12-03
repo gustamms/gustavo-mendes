@@ -1,0 +1,112 @@
+# Experiência profissional. Edite este arquivo para atualizar /experiencia/ e /en/experience/.
+#
+# Campos obrigatórios por empresa: company, roles (>= 1).
+# Campos obrigatórios por cargo:   title {pt,en}, start (YYYY-MM), summary {pt,en}.
+# Opcionais: end (vazio = atual), interim, highlights [{pt,en}], stack [..], location {pt,en},
+#            company_url, early (true = vai para o grupo recolhido "Fases iniciais").
+# Textos traduzíveis são mapas {pt, en}; se faltar `en`, o site usa o `pt`.
+# A ordem das empresas é calculada pelo início do cargo mais recente (mais novo primeiro).
+
+- company: PicPay
+  company_url: https://picpay.com
+  location: { pt: "São Paulo, Brasil", en: "São Paulo, Brazil" }
+  roles:
+    - title: { pt: "Technical Manager", en: "Technical Manager" }
+      start: 2026-08
+      summary:
+        pt: "Lidero o time de Prevenção a Fraudes Backoffice: processos de MED e chargeback, relatórios RUFRA e demandas regulatórias (dossiês e cartas de ofício). Menos commits, mais contexto, e o mesmo apreço por processo que não quebra às 18h de sexta."
+        en: "I lead the Backoffice Fraud Prevention team: MED and chargeback processes, RUFRA reports and regulatory demands (dossiers and official letters). Fewer commits, more context, and the same love for a process that doesn't break at 6pm on a Friday."
+    - title: { pt: "Engenheiro de Software Sênior", en: "Senior Software Engineer" }
+      start: 2024-07
+      end: 2026-07
+      summary:
+        pt: "Time de Chargeback: refatorei a plataforma para ficar mais robusta, recuperar mais valores e comportar novas features, e desenhei a arquitetura do que veio depois."
+        en: "Chargeback team: I refactored the platform to be more robust, recover more value and support new features, and designed the architecture of what came next."
+      highlights:
+        - { pt: "Reduzi o custo com MongoDB em 43% (revisão de coleções e remoção de bases desnecessárias).", en: "Cut MongoDB costs by 43% (collection review and removal of unnecessary databases)." }
+        - { pt: "Reduzi em 30% o custo do principal serviço, ajustando CPU e memória com as métricas da AWS.", en: "Cut the main service's cost by 30% by tuning CPU and memory with AWS metrics." }
+        - { pt: "Criei um MCP em Python para Chargeback e um agente de chat para os analistas.", en: "Built a Python MCP for Chargeback and a chat agent for the analysts." }
+      stack: [PHP, Laravel, MongoDB, Python, AWS Lambda, S3, SQS]
+    - title: { pt: "Tech Manager", en: "Tech Manager" }
+      interim: true
+      start: 2022-12
+      end: 2023-05
+      summary:
+        pt: "Interinamente, gestão de pessoas e de times de desenvolvimento: planejamento, ágil (Kanban/Scrum), visão de produto e métricas de negócio."
+        en: "On an interim basis, people and development team management: planning, agile (Kanban/Scrum), product vision and business metrics."
+    - title: { pt: "Desenvolvedor Back End Pleno", en: "Mid-level Back End Developer" }
+      start: 2021-06
+      end: 2024-07
+      summary:
+        pt: "Squad de Plataforma de Atendimento: integrações, observabilidade e a migração de todo o atendimento do modelo assíncrono para o síncrono."
+        en: "Customer Service Platform squad: integrations, observability and the migration of all customer service from async to sync."
+      highlights:
+        - { pt: "Integração com o Reclame Aqui: a nota subiu de 6,9 (2022) para 8,3 (2024). Uma nova página levou a nota de 4 para 7,5 em dois meses.", en: "Reclame Aqui integration: the rating went from 6.9 (2022) to 8.3 (2024). A new page lifted the score from 4 to 7.5 in two months." }
+        - { pt: "Integrei as reclamações do BACEN à ferramenta de atendimento e aposentei um processo manual.", en: "Integrated BACEN complaints into the support tool and retired a manual process." }
+        - { pt: "Migrei 100% do atendimento de assíncrono para síncrono: robusto, escalável e observável.", en: "Moved 100% of customer service from async to sync: robust, scalable and observable." }
+        - { pt: "Estruturei observabilidade e alertas automáticos de incidentes; conduzi entrevistas técnicas.", en: "Set up observability and automatic incident alerts; ran technical interviews." }
+      stack: [PHP, Laravel, Hyperf, Swoole, Go, Kafka, SQS, MySQL, MongoDB, Redis, Grafana, Dynatrace, New Relic, OpenSearch]
+
+- company: Infocensus Tecnologia
+  location: { pt: "São Paulo, Brasil", en: "São Paulo, Brazil" }
+  roles:
+    - title: { pt: "Desenvolvedor Full-Stack", en: "Full-Stack Developer" }
+      start: 2020-12
+      end: 2021-06
+      summary:
+        pt: "APIs RESTful documentadas com Swagger, Laravel 8 em Docker, manutenção de sistema legado em Zend e chamados de nível 3."
+        en: "RESTful APIs documented with Swagger, Laravel 8 on Docker, maintenance of a legacy Zend system and level 3 tickets."
+      stack: [PHP, Laravel, Zend, Docker, MySQL]
+
+- company: TC Brasil
+  location: { pt: "Cotia, Brasil", en: "Cotia, Brazil" }
+  roles:
+    - title: { pt: "Desenvolvedor PHP", en: "PHP Developer" }
+      start: 2019-11
+      end: 2020-12
+      summary:
+        pt: "Primeira fase 100% dev: landing pages com captação de leads e integrações com APIs de terceiros, em PHP 5.6 (sim, 5.6) com Slim e Vue."
+        en: "First fully-dev stage: landing pages with lead capture and third-party API integrations, on PHP 5.6 (yes, 5.6) with Slim and Vue."
+      stack: [PHP, Slim, Vue, MySQL, PostgreSQL]
+
+- company: SICES Brasil
+  early: true
+  roles:
+    - title: { pt: "Assistente de Plataforma", en: "Platform Assistant" }
+      start: 2019-07
+      end: 2019-11
+      summary:
+        pt: "Suporte N1 com MySQL, treinamento de integradores, testes e homologação (Brasil e México) e KPIs no Data Studio."
+        en: "Level 1 support with MySQL, integrator training, testing and acceptance (Brazil and Mexico) and KPIs in Data Studio."
+
+- company: SEEN Technology
+  early: true
+  location: { pt: "Cotia, Brasil", en: "Cotia, Brazil" }
+  roles:
+    - title: { pt: "Analista de Suporte Técnico | QA", en: "Technical Support Analyst | QA" }
+      start: 2018-12
+      end: 2019-06
+      summary:
+        pt: "Suporte N1 com SQL, testes de apps e portais, escrita de cenários de teste, central de atendimento e KPIs."
+        en: "Level 1 support with SQL, app and portal testing, test scenario writing, service desk and KPIs."
+
+- company: Editora Cidade Nova
+  early: true
+  location: { pt: "Vargem Grande Paulista, Brasil", en: "Vargem Grande Paulista, Brazil" }
+  roles:
+    - title: { pt: "Suporte Técnico", en: "Technical Support" }
+      start: 2015-10
+      end: 2018-12
+      summary:
+        pt: "Help desk, manutenção do site e do conteúdo digital, infraestrutura, relatórios financeiros e ERP."
+        en: "Help desk, website and digital content maintenance, infrastructure, financial reports and ERP."
+
+- company: Brother's Film
+  early: true
+  roles:
+    - title: { pt: "Estágio em Audiovisual", en: "Audiovisual Intern" }
+      start: 2012-03
+      end: 2012-12
+      summary:
+        pt: "Edição e finalização com Premiere, After Effects, Photoshop e Lightroom. Sim, o início foi bem longe de um terminal."
+        en: "Editing and finishing with Premiere, After Effects, Photoshop and Lightroom. Yes, the start was far from a terminal."

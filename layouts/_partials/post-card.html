@@ -1,0 +1,18 @@
+{{- $p := . -}}{{- $h := "h2" -}}
+{{- if reflect.IsMap . -}}{{- $p = .p -}}{{- $h = .h -}}{{- end -}}
+{{- with $p -}}
+{{- $foreign := ne .Language.Lang site.Language.Lang -}}
+<article class="post-card">
+  <{{ $h }} class="post-card__title"><a href="{{ .RelPermalink }}"{{ if $foreign }} lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}"{{ end }}>{{ .Title }}</a></{{ $h }}>
+  <p class="post-card__meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+    <span aria-hidden="true">&middot;</span>
+    <span>{{ i18n "reading_time" .ReadingTime }}</span>
+    {{- if $foreign }}<span class="badge"><span lang="{{ .Language.Locale }}" aria-hidden="true">{{ upper .Language.Lang }}</span><span class="sr-only">{{ i18n "pt_badge_label" }}</span></span>{{ end }}
+  </p>
+  {{- with .Description }}<p>{{ . }}</p>{{ end }}
+  {{- with .Params.categories }}
+  <div role="group" aria-label="{{ i18n "categories" }}"><ul class="tags">{{ range . }}<li class="tag">{{ . }}</li>{{ end }}</ul></div>
+  {{- end }}
+</article>
+{{- end -}}

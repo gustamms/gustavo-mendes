@@ -1,0 +1,18 @@
+# Formação e certificações (exibidas em Sobre).
+education:
+  - institution: Facens
+    course: { pt: "Bacharelado em Engenharia da Computação", en: "Bachelor's degree in Computer Engineering" }
+    start: 2015
+    end: 2021
+  - institution: PUC Minas
+    course: { pt: "Especialização em Arquitetura de Software Distribuído", en: "Graduate Certificate in Distributed Software Architecture" }
+    start: 2022
+    end: 2024
+  - institution: Descomplica Faculdade Digital
+    course: { pt: "MBA em Segurança da Informação", en: "MBA in Information Security" }
+    start: 2025
+    end: 2025
+certifications:
+  - name: AWS Cloud Practitioner
+    issuer: Amazon Web Services
+    expired: true

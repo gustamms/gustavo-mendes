@@ -1,0 +1,53 @@
+{{- $page := . -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $title := site.Title -}}
+{{- $desc := site.Home.Description -}}
+{{- if $is404 -}}
+  {{- $title = printf "%s · %s" (i18n "e404_title") site.Title -}}
+{{- else if .IsHome -}}
+  {{- $title = printf "%s · %s" site.Title (i18n "role_line") -}}
+{{- else -}}
+  {{- $title = printf "%s · %s" .Title site.Title -}}
+{{- end -}}
+{{- with .Description }}{{ $desc = . }}{{ else }}{{ if in (slice "term" "taxonomy") $page.Kind }}{{ $desc = printf "%s · %s" $page.Title site.Title }}{{ else if and .IsPage .Summary }}{{ $desc = .Summary | plainify | truncate 160 }}{{ end }}{{ end -}}
+{{- $isArticle := and .IsPage (eq .Type "posts") -}}
+{{- $img := absURL .Site.Params.ogImage -}}
+{{- $imgDefault := true -}}
+{{- with .Params.images }}{{ $f := index . 0 }}{{ with $page.Resources.Get $f }}{{ $img = .Permalink }}{{ else }}{{ $img = absURL $f }}{{ end }}{{ $imgDefault = false }}{{ end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if $is404 }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if gt (len .AllTranslations) 1 }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{- end }}
+{{- range .AllTranslations }}{{ if eq .Language.Lang (index hugo.Sites 0).Language.Lang }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}{{ end }}
+{{- end }}
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ if $is404 }}{{ $title }}{{ else if .IsHome }}{{ $title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+{{- range hugo.Sites }}{{ if ne .Language.Lang site.Language.Lang }}
+<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">
+{{- end }}{{ end }}
+<meta property="og:image" content="{{ $img }}">
+{{- if $imgDefault }}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.Params.ogImageAlt }}">
+{{- end }}
+{{- if $isArticle }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ if $is404 }}{{ $title }}{{ else if .IsHome }}{{ $title }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $img }}">

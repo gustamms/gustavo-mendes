@@ -1,0 +1,16 @@
+# "High scores" no topo da Experiência. Apenas números reais (LinkedIn). color: green | cyan | pink | yellow
+- color: green
+  value: "-43%"
+  sr: { pt: "redução de 43%", en: "43% reduction" }
+  desc: { pt: "custo com MongoDB", en: "MongoDB cost" }
+  context: { pt: "PicPay · Eng. de Software Sênior", en: "PicPay · Senior Software Engineer" }
+- color: cyan
+  value: "-30%"
+  sr: { pt: "redução de 30%", en: "30% reduction" }
+  desc: { pt: "custo do principal serviço", en: "main service cost" }
+  context: { pt: "Ajuste de CPU e memória · PicPay", en: "CPU and memory tuning · PicPay" }
+- color: pink
+  value: { pt: "6,9 → 8,3", en: "6.9 → 8.3" }
+  sr: { pt: "de 6,9 para 8,3", en: "from 6.9 to 8.3" }
+  desc: { pt: "nota no Reclame Aqui", en: "Reclame Aqui rating" }
+  context: { pt: "2022 → 2024 · Plataforma de Atendimento", en: "2022 → 2024 · Customer Service Platform" }

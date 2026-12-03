@@ -1,0 +1,7 @@
+{{- $src := .Get "src" -}}
+{{- $img := .Page.Resources.Get $src -}}
+<figure>
+  {{- if $img }}<img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async">
+  {{- else }}<img src="{{ $src }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async">{{ end }}
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

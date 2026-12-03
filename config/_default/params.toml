@@ -1,33 +1,10 @@
-# Homepage Config
-isSinglePage = true
+# Imagem OG padrão (relativa a static/). Posts podem usar `images:` no front matter.
+ogImage = "og/default.png"
+ogImageAlt = "Gustavo Mendes, Tech Manager @ PicPay"
 
-# Meta Config
-description = "Hello"
-
-# Header Configuration
-avatar = "img/profile-picture.jpg"
-
-#favicon
-favicon = "icons/favicon.ico"
-
-# disqus is a comment system. see https://disqus.com
-disqusShortname = ""
-
-[emoji]
-enableEmoji = true
-
-# giscus is a comment system based on GitHub Discussions. see https://giscus.app
-[giscus]       
-    enable = false
-    repo = ""
-    repoId = ""
-    category = "Announcements"
-    categoryId = ""
-    # mapping = "pathname"  # comment value is the default value
-    # strict = 0
-    # reactionsEnabled = 1
-    # emitMetadata = 0
-    # inputPosition = "top"
-    # theme = "light"
-    # lang = "zh-CN"
-    # lazyLoading = true
+[social]
+  linkedin = "https://www.linkedin.com/in/gustamms/"
+  github = "https://github.com/gustamms"
+  x = "https://x.com/gustamms"
+  instagram = "https://instagram.com/gustamms"
+  repo = "https://github.com/gustamms/gustavo-mendes"

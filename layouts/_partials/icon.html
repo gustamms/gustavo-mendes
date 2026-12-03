@@ -1,0 +1,4 @@
+{{- /* Uso: {{ partial "icon.html" "star" }} ou {{ partial "icon.html" (dict "name" "star" "class" "icon--sm") }} */ -}}
+{{- $name := . -}}{{- $class := "icon" -}}
+{{- if reflect.IsMap . -}}{{- $name = .name -}}{{- with .class -}}{{- $class = delimit (uniq (split (printf "icon %s" .) " ")) " " -}}{{- end -}}{{- end -}}
+<svg class="{{ $class }}" aria-hidden="true" focusable="false"><use href="#i-{{ $name }}"/></svg>

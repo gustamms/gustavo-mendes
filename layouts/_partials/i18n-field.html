@@ -1,0 +1,10 @@
+{{- /* Campo traduzível: mapa {pt,en} ou string. Fallback para PT. Falta de ambos => string vazia. */ -}}
+{{- $v := . -}}
+{{- if reflect.IsMap $v -}}
+  {{- $lang := site.Language.Lang -}}
+  {{- $out := index $v $lang -}}
+  {{- if not $out -}}{{- $out = index $v "pt" -}}{{- end -}}
+  {{- return ($out | default "") -}}
+{{- else -}}
+  {{- return ($v | default "") -}}
+{{- end -}}

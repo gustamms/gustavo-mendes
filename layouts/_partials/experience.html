@@ -1,0 +1,26 @@
+{{- /* Valida e ordena data/experience.yaml. Retorna lista de mapas {c: empresa, n: número do mundo, current: bool, start, end}. */ -}}
+{{- $out := slice -}}
+{{- range $i, $c := hugo.Data.experience -}}
+  {{- if not $c.company -}}{{- errorf "data/experience.yaml: item %d sem o campo obrigatório company" $i -}}{{- end -}}
+  {{- if not $c.roles -}}{{- errorf "data/experience.yaml: %s sem cargos (roles)" $c.company -}}{{- end -}}
+  {{- range $j, $r := $c.roles -}}
+    {{- range slice "title" "start" "summary" -}}
+      {{- if not (index $r .) -}}{{- errorf "data/experience.yaml: %s, cargo %d sem o campo obrigatório %q" $c.company $j . -}}{{- end -}}
+    {{- end -}}
+    {{- if not (findRE `^\d{4}-\d{2}$` (printf "%v" $r.start)) -}}{{- errorf "data/experience.yaml: %s, cargo %d: start deve ser YYYY-MM (veio %v)" $c.company $j $r.start -}}{{- end -}}
+  {{- end -}}
+  {{- $first := index $c.roles 0 -}}
+  {{- $oldest := index $c.roles (sub (len $c.roles) 1) -}}
+  {{- $current := false -}}
+  {{- range $c.roles }}{{ if not .end }}{{ $current = true }}{{ end }}{{ end -}}
+  {{- $end := "" -}}
+  {{- if not $current -}}{{- range $c.roles }}{{ if gt (printf "%v" .end) $end }}{{ $end = printf "%v" .end }}{{ end }}{{ end -}}{{- end -}}
+  {{- $out = $out | append (dict "k" (printf "%v" $first.start) "c" $c "current" $current "start" (printf "%v" $oldest.start) "end" $end) -}}
+{{- end -}}
+{{- $sorted := sort $out "k" "desc" -}}
+{{- $n := len $sorted -}}
+{{- $res := slice -}}
+{{- range $i, $w := $sorted -}}
+  {{- $res = $res | append (merge $w (dict "n" (sub $n $i))) -}}
+{{- end -}}
+{{- return $res -}}

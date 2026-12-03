@@ -1,0 +1,19 @@
+{{- /* Bandeira pixel + texto PT/EN. Aponta para a tradução da página, ou para a home do outro idioma. */ -}}
+{{- $page := . -}}
+<nav class="lang" aria-label="{{ i18n "nav_lang" }}">
+  {{- range hugo.Sites }}
+  {{- $l := .Language }}
+  {{- $current := eq $l.Lang site.Language.Lang }}
+  {{- $href := .Home.RelPermalink }}
+  {{- $translated := false }}
+  {{- if and (ne $page.Kind "404") (ne $page.Kind "taxonomy") (ne $page.Kind "term") }}
+    {{- range $page.AllTranslations }}{{ if eq .Language.Lang $l.Lang }}{{ $href = .RelPermalink }}{{ $translated = true }}{{ end }}{{ end }}
+  {{- end }}
+  {{- $flag := "flag-us" }}{{ if eq $l.Lang "pt" }}{{ $flag = "flag-br" }}{{ end }}
+  <a href="{{ $href }}" lang="{{ $l.Locale }}" hreflang="{{ $l.Locale }}"{{ if and (not $current) (not $translated) (eq $page.Kind "page") }} title="{{ i18n "pt_only_notice" }}"{{ end }}{{ if $current }} aria-current="true"{{ end }} data-sfx="select">
+    <svg class="flag" viewBox="0 0 19 13" aria-hidden="true" focusable="false"><use href="#i-{{ $flag }}"/></svg>
+    <span>{{ upper $l.Lang }}</span>
+    {{- if and (not $current) (not $translated) (ne $page.Kind "404") }}<span class="sr-only"> {{ i18n "lang_home_note" }}</span>{{ end }}
+  </a>
+  {{- end }}
+</nav>

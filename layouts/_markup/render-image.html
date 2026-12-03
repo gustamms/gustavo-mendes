@@ -1,0 +1,7 @@
+{{- $img := "" -}}
+{{- if not (urls.Parse .Destination).IsAbs -}}{{- $img = .PageInner.Resources.Get .Destination -}}{{- end -}}
+{{- if $img -}}
+<img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- else -}}
+<img src="{{ .Destination }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}
